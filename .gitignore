@@ -1,0 +1,11 @@
+bin/
+obj/
+dist/
+.vs/
+*.user
+TestResults/
+# Project models and Autodesk binaries must never be committed
+*.nwc
+*.nwd
+*.nwf
+Autodesk.*.dll

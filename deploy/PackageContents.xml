@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage SchemaVersion="1.0" AutodeskProduct="Navisworks" Name="Navisworks MCP" Description="Lets AI assistants work with the open Navisworks project" AppVersion="0.1.0" ProductType="Application" ProductCode="{5D0B7B0E-6C1F-4E55-9D0B-3A1D6E2F7C41}" UpgradeCode="{A3C9E1D2-7F64-4B0A-8E3C-52B7D9F01E68}">
+  <CompanyDetails Name="navisworks-mcp" />
+  <Components Description="2024">
+    <RuntimeRequirements OS="Win64" Platform="NAVMAN" SeriesMin="Nw21" SeriesMax="Nw21" />
+    <ComponentEntry AppName="NavisworksMcp" AppType="ManagedPlugin" Version="0.1.0" ModuleName="./Contents/2024/NavisworksMcp.AddIn.dll" />
+  </Components>
+  <Components Description="2025">
+    <RuntimeRequirements OS="Win64" Platform="NAVMAN" SeriesMin="Nw22" SeriesMax="Nw22" />
+    <ComponentEntry AppName="NavisworksMcp" AppType="ManagedPlugin" Version="0.1.0" ModuleName="./Contents/2025/NavisworksMcp.AddIn.dll" />
+  </Components>
+  <Components Description="2026">
+    <RuntimeRequirements OS="Win64" Platform="NAVMAN" SeriesMin="Nw23" SeriesMax="Nw23" />
+    <ComponentEntry AppName="NavisworksMcp" AppType="ManagedPlugin" Version="0.1.0" ModuleName="./Contents/2026/NavisworksMcp.AddIn.dll" />
+  </Components>
+</ApplicationPackage>

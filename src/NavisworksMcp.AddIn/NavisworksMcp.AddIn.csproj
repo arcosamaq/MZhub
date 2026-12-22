@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Build once per Navisworks release: dotnet build -p:NavisworksVersion=2025 -->
+  <PropertyGroup>
+    <NavisworksVersion Condition="'$(NavisworksVersion)' == ''">2026</NavisworksVersion>
+    <NavisworksDir Condition="'$(NavisworksDir)' == ''">$(ProgramW6432)\Autodesk\Navisworks Manage $(NavisworksVersion)</NavisworksDir>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>NavisworksMcp.AddIn</AssemblyName>
+    <RootNamespace>NavisworksMcp.AddIn</RootNamespace>
+    <OutputPath>bin\$(Configuration)\$(NavisworksVersion)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Core is compiled in, so the add-in deploys as a single DLL. -->
+    <Compile Include="..\NavisworksMcp.Core\*.cs" LinkBase="Core" />
+    <!-- Supplied by Navisworks at run time; never redistributed. -->
+    <Reference Include="Autodesk.Navisworks.Api" HintPath="$(NavisworksDir)\Autodesk.Navisworks.Api.dll" Private="false" />
+    <Reference Include="Autodesk.Navisworks.Clash" HintPath="$(NavisworksDir)\Autodesk.Navisworks.Clash.dll" Private="false" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(NavisworksDir)\Newtonsoft.Json.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckNavisworks" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(NavisworksDir)\Autodesk.Navisworks.Clash.dll')" Text="Navisworks Manage $(NavisworksVersion) was not found in '$(NavisworksDir)'. Install it, or pass -p:NavisworksDir=..." />
+  </Target>
+</Project>
